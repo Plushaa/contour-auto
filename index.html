@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181c22">
+  <title>Контур Авто — оценка автомобиля</title>
+  <!--
+Bootstrap-MIT.txt
+The MIT License (MIT)
+
+Copyright (c) 2011-2025 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+Tabler-MIT.txt
+The MIT License (MIT)
+
+Copyright (c) 2018-2026 The Tabler Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+--><style>
+/*!
+ * Tabler v1.8.4 (https://tabler.io)
+ * Copyright 2018-2026 The Tabler Authors
+ * Copyright 2018-2026 codecalm.net Paweł Kuna
+ * Licensed under MIT (https://github.com/tabler/tabler/blob/master/LICENSE)
+ */
+
+/* Upstream dist/css/tabler.css: selected component rules only. Theme overrides in style.css. */
+
+.table {
+  --tblr-table-color-type: initial;
+  --tblr-table-bg-type: initial;
+  --tblr-table-color-state: initial;
+  --tblr-table-bg-state: initial;
+  --tblr-table-color: inherit;
+  --tblr-table-bg: transparent;
+  --tblr-table-border-color: var(--tblr-border-color-translucent);
+  --tblr-table-accent-bg: transparent;
+  --tblr-table-striped-color: inherit;
+  --tblr-table-striped-bg: var(--tblr-fill-quaternary);
+  --tblr-table-active-color: inherit;
+  --tblr-table-active-bg: var(--tblr-active-bg);
+  --tblr-table-hover-color: inherit;
+  --tblr-table-hover-bg: var(--tblr-hover-bg);
+  --tblr-table-cell-padding-x: 0.75rem;
+  --tblr-table-cell-padding-y: 0.75rem;
+  --tblr-table-border-width: var(--tblr-border-width);
+  --tblr-table-group-separator-color: var(--tblr-border-color-translucent);
+  --tblr-table-th-padding-x: var(--tblr-table-cell-padding-x);
+  --tblr-table-th-padding-y: 0.5rem;
+  --tblr-table-th-bg: var(--tblr-fill-quaternary);
+  --tblr-table-th-color: var(--tblr-secondary-color);
+  width: 100%;
+  margin-bottom: 1rem;
+  vertical-align: top;
+  border-color: var(--tblr-table-border-color);
+}
+
+.table > :not(caption) > * > * {
+  padding: var(--tblr-table-cell-padding-y) var(--tblr-table-cell-padding-x);
+  color: var(--tblr-table-color-state, var(--tblr-table-color-type, var(--tblr-table-color)));
+  background-color: var(--tblr-table-bg);
+  border-bottom-width: var(--tblr-table-border-width);
+  box-shadow: inset 0 0 0 9999px var(--tblr-table-bg-state, var(--tblr-table-bg-type, var(--tblr-table-accent-bg)));
+}
+
+.table > tbody {
+  vertical-align: inherit;
+}
+
+.table > thead {
+  vertical-align: bottom;
+}
+
+.form-select, .form-control {
+  --tblr-control-min-height: calc(var(--tblr-control-line-height) + var(--tblr-control-padding-y) * 2 + var(--tblr-control-border-width) * 2);
+  --tblr-control-padding-y: var(--tblr-btn-input-padding-y);
+  --tblr-control-padding-x: var(--tblr-btn-input-padding-x);
+  --tblr-control-font-size: var(--tblr-btn-input-font-size);
+  --tblr-control-line-height: var(--tblr-btn-input-line-height);
+  --tblr-control-fg: var(--tblr-btn-input-fg);
+  --tblr-control-bg: var(--tblr-btn-input-bg);
+  --tblr-control-border-width: var(--tblr-border-width);
+  --tblr-control-border-color: var(--tblr-border-color);
+  --tblr-control-border-radius: var(--tblr-btn-input-border-radius);
+  --tblr-control-box-shadow: var(--tblr-shadow-input);
+  --tblr-control-focus-fg: var(--tblr-control-fg);
+  --tblr-control-focus-bg: var(--tblr-control-bg);
+  --tblr-control-focus-border-color: var(--tblr-focus-ring-color);
+  --tblr-control-placeholder-color: var(--tblr-tertiary);
+  --tblr-control-disabled-color: var(--tblr-secondary);
+  --tblr-control-disabled-bg: var(--tblr-bg-forms-disabled);
+  --tblr-control-disabled-border-color: var(--tblr-control-border-color);
+  --tblr-control-action-bg: var(--tblr-tertiary-bg);
+  --tblr-control-action-hover-bg: var(--tblr-secondary-bg);
+  --tblr-control-transition: border-color 0.15s ease-in-out, outline-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: var(--tblr-control-padding-y) var(--tblr-control-padding-x);
+  font-family: var(--tblr-body-font-family);
+  font-size: var(--tblr-control-font-size);
+  font-weight: 400;
+  line-height: var(--tblr-control-line-height);
+  color: var(--tblr-control-fg);
+  appearance: none;
+  background-color: var(--tblr-control-bg);
+  background-clip: padding-box;
+  border: var(--tblr-control-border-width) solid var(--tblr-control-border-color);
+  border-radius: var(--tblr-control-border-radius);
+  box-shadow: var(--tblr-control-box-shadow);
+}
+
+.form-control {
+  outline-color: transparent;
+}
+
+.form-control:focus, .form-control:focus-within {
+  color: var(--tblr-control-focus-fg);
+  background-color: var(--tblr-control-focus-bg);
+  border-color: var(--tblr-control-focus-border-color);
+  --tblr-focus-ring-offset: -1px;
+  outline: var(--tblr-focus-ring, var(--tblr-focus-ring-width) solid var(--tblr-focus-ring-color));
+  outline-offset: var(--tblr-focus-ring-offset);
+}
+
+.form-control::placeholder {
+  color: var(--tblr-control-placeholder-color);
+  opacity: 1;
+}
+
+.form-control:disabled {
+  color: var(--tblr-control-disabled-color);
+  background-color: var(--tblr-control-disabled-bg);
+  border-color: var(--tblr-control-disabled-border-color);
+  opacity: 1;
+}
+
+.form-select {
+  --tblr-control-select-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='oklch%2871.55%25 0 0deg%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --tblr-control-select-bg-dark: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='oklch%2892.19%25 0 0deg%29' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  --tblr-control-select-bg-position: right var(--tblr-control-padding-x) center;
+  --tblr-control-select-bg-size: 16px 12px;
+  --tblr-control-select-indicator-padding: calc(var(--tblr-control-padding-x) * 2 + 16px);
+  display: block;
+  width: 100%;
+  padding: var(--tblr-control-padding-y) var(--tblr-control-padding-x);
+  padding-inline-end: var(--tblr-control-select-indicator-padding);
+  font-family: var(--tblr-body-font-family);
+  font-size: var(--tblr-control-font-size);
+  font-weight: 400;
+  line-height: var(--tblr-control-line-height);
+  color: var(--tblr-control-fg);
+  appearance: none;
+  background-color: var(--tblr-control-bg);
+  background-image: var(--tblr-form-select-bg-img, var(--tblr-control-select-bg)), var(--tblr-form-select-bg-icon, none);
+  background-repeat: no-repeat;
+  background-position: var(--tblr-control-select-bg-position);
+  background-size: var(--tblr-control-select-bg-size);
+  border: var(--tblr-control-border-width) solid var(--tblr-control-border-color);
+  border-radius: var(--tblr-control-border-radius);
+  box-shadow: var(--tblr-control-box-shadow);
+}
+
+.form-select {
+  outline-color: transparent;
+}
+
+.form-select:focus {
+  border-color: var(--tblr-control-focus-border-color);
+  --tblr-focus-ring-offset: -1px;
+  outline: var(--tblr-focus-ring, var(--tblr-focus-ring-width) solid var(--tblr-focus-ring-color));
+  outline-offset: var(--tblr-focus-ring-offset);
+}
+
+.form-select:disabled {
+  color: var(--tblr-control-disabled-color);
+  background-color: var(--tblr-control-disabled-bg);
+  border-color: var(--tblr-control-disabled-border-color);
+}
+
+.btn {
+  --tblr-btn-padding-x: 1rem;
+  --tblr-btn-padding-y: 0.5625rem;
+  --tblr-btn-font-family: var(--tblr-body-font-family);
+  --tblr-btn-font-size: 0.875rem;
+  --tblr-btn-font-weight: var(--tblr-font-weight-medium);
+  --tblr-btn-line-height: 1.25rem;
+  --tblr-btn-color: var(--tblr-body-color);
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-width: var(--tblr-border-width);
+  --tblr-btn-border-color: transparent;
+  --tblr-btn-border-radius: var(--tblr-border-radius);
+  --tblr-btn-hover-color: var(--tblr-btn-color);
+  --tblr-btn-active-color: var(--tblr-btn-color);
+  --tblr-btn-hover-border-color: transparent;
+  --tblr-btn-box-shadow: var(--tblr-shadow-input);
+  --tblr-btn-disabled-opacity: 0.4;
+  --tblr-btn-disabled-color: var(--tblr-btn-color);
+  --tblr-btn-disabled-bg: var(--tblr-btn-bg);
+  --tblr-btn-disabled-border-color: var(--tblr-btn-border-color);
+  --tblr-btn-active-shadow: 0 0 0 #000;
+  --tblr-btn-transition-property: color, background-color, border-color, outline-color, box-shadow;
+  --tblr-btn-transition-duration: 0.15s;
+  --tblr-btn-transition-timing: ease-in-out;
+  display: inline-block;
+  padding: var(--tblr-btn-padding-y) var(--tblr-btn-padding-x);
+  font-family: var(--tblr-btn-font-family);
+  font-size: var(--tblr-btn-font-size);
+  font-weight: var(--tblr-btn-font-weight);
+  line-height: var(--tblr-btn-line-height);
+  color: var(--tblr-btn-color);
+  text-align: center;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  border: var(--tblr-btn-border-width) solid var(--tblr-btn-border-color);
+  border-radius: var(--tblr-btn-border-radius);
+  background-color: var(--tblr-btn-bg);
+  box-shadow: var(--tblr-btn-box-shadow);
+  transition-property: var(--tblr-btn-transition-property);
+  transition-duration: var(--tblr-btn-transition-duration);
+  transition-timing-function: var(--tblr-btn-transition-timing);
+}
+
+.btn {
+  outline-color: transparent;
+}
+
+.btn:hover {
+  color: var(--tblr-btn-hover-color);
+  text-decoration: none;
+  background-color: var(--tblr-btn-hover-bg);
+  border-color: var(--tblr-btn-hover-border-color);
+}
+
+.btn:focus-visible {
+  color: var(--tblr-btn-hover-color);
+  background-color: var(--tblr-btn-hover-bg);
+  border-color: var(--tblr-btn-hover-border-color);
+  outline: var(--tblr-focus-ring, var(--tblr-focus-ring-width) solid var(--tblr-focus-ring-color));
+  outline-offset: var(--tblr-focus-ring-offset);
+}
+
+:not(.btn-check) + .btn:active, .btn:first-child:active {
+  color: var(--tblr-btn-active-color);
+  background-color: var(--tblr-btn-active-bg);
+  border-color: var(--tblr-btn-active-border-color);
+  box-shadow: var(--tblr-btn-active-shadow);
+}
+
+.btn:disabled {
+  color: var(--tblr-btn-disabled-color);
+  pointer-events: none;
+  background-color: var(--tblr-btn-disabled-bg);
+  border-color: var(--tblr-btn-disabled-border-color);
+  opacity: var(--tblr-btn-disabled-opacity);
+  box-shadow: none;
+}
+
+.btn-link {
+  --tblr-btn-font-weight: 400;
+  --tblr-btn-color: var(--tblr-link-color);
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: transparent;
+  --tblr-btn-hover-color: var(--tblr-link-hover-color);
+  --tblr-btn-hover-border-color: transparent;
+  --tblr-btn-active-color: var(--tblr-link-hover-color);
+  --tblr-btn-active-border-color: transparent;
+  --tblr-btn-disabled-color: light-dark(var(--tblr-gray-600), var(--tblr-gray-400));
+  --tblr-btn-disabled-border-color: transparent;
+  --tblr-btn-box-shadow: 0 0 0 #000;
+  text-decoration: none;
+}
+
+.btn-link:hover, .btn-link:focus-visible {
+  text-decoration: underline;
+}
+
+.btn-link:focus-visible {
+  color: var(--tblr-btn-color);
+}
+
+.btn-link:hover {
+  color: var(--tblr-btn-hover-color);
+}
+
+.btn {
+  --tblr-btn-icon-size: 1.25rem;
+  --tblr-btn-icon-color: inherit;
+  --tblr-btn-bg: var(--tblr-bg-surface);
+  --tblr-btn-color: var(--tblr-body-color);
+  --tblr-btn-border-color: var(--tblr-border-color);
+  --tblr-btn-hover-bg: light-dark(color-mix(in oklab, var(--tblr-body-color) 6%, var(--tblr-bg-surface)), color-mix(in oklab, var(--tblr-body-color) 8%, var(--tblr-bg-surface)));
+  --tblr-btn-hover-border-color: var(--tblr-border-active-color);
+  --tblr-btn-active-color: var(--tblr-primary-text);
+  --tblr-btn-active-bg: light-dark(color-mix(in oklab, var(--tblr-primary) 4%, var(--tblr-bg-surface)), color-mix(in oklab, var(--tblr-primary) 12%, var(--tblr-bg-surface)));
+  --tblr-btn-active-border-color: var(--tblr-primary);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--tblr-btn-line-height) * 1 + var(--tblr-btn-padding-y) * 2 + var(--tblr-btn-border-width) * 2);
+  min-height: calc(var(--tblr-btn-line-height) * 1 + var(--tblr-btn-padding-y) * 2 + var(--tblr-btn-border-width) * 2);
+  white-space: nowrap;
+  box-shadow: var(--tblr-btn-box-shadow);
+  border-radius: var(--tblr-btn-border-radius);
+}
+
+.btn-link {
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: transparent;
+  color: var(--tblr-link-color);
+  background-color: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-link:hover {
+  color: var(--tblr-link-hover-color);
+  border-color: transparent;
+}
+
+.btn-primary {
+  --tblr-btn-variant: var(--tblr-primary);
+  --tblr-btn-variant-fg: var(--tblr-primary-fg);
+  --tblr-btn-variant-darken: var(--tblr-primary-darken);
+}
+
+.btn-outline-secondary {
+  --tblr-btn-variant: var(--tblr-secondary);
+  --tblr-btn-variant-fg: var(--tblr-secondary-fg);
+  --tblr-btn-variant-text: var(--tblr-secondary-text);
+  --tblr-btn-variant-darken: var(--tblr-secondary-darken);
+}
+
+.btn-primary {
+  --tblr-btn-variant-text: light-dark(oklch(from var(--tblr-btn-variant) min(l, 0.47) calc(c * 0.84) h), oklch(from var(--tblr-btn-variant) max(l, 0.7) calc(c * 0.84) h));
+}
+
+.btn-primary {
+  --tblr-btn-border-color: color-mix(in oklab, var(--tblr-btn-variant), var(--tblr-black) 10%);
+  --tblr-btn-hover-border-color: color-mix(in oklab, var(--tblr-btn-variant), var(--tblr-black) 10%);
+  --tblr-btn-active-border-color: color-mix(in oklab, var(--tblr-btn-variant), var(--tblr-black) 10%);
+  --tblr-btn-color: var(--tblr-btn-variant-fg, var(--tblr-white));
+  --tblr-btn-bg: var(--tblr-btn-variant);
+  --tblr-btn-hover-color: var(--tblr-btn-variant-fg);
+  --tblr-btn-hover-bg: var(--tblr-btn-variant-darken);
+  --tblr-btn-active-color: var(--tblr-btn-variant-fg);
+  --tblr-btn-active-bg: var(--tblr-btn-variant-darken);
+  --tblr-btn-disabled-bg: var(--tblr-btn-variant);
+  --tblr-btn-disabled-color: var(--tblr-btn-variant-fg);
+  --tblr-btn-box-shadow: inset 0 1px 0 0 color-mix(in oklab, var(--tblr-btn-variant), var(--tblr-white) 30%), inset 0 -1px 0 0 color-mix(in oklab, var(--tblr-btn-variant), var(--tblr-black) 4%), var(--tblr-shadow-input);
+  --tblr-btn-gradient: linear-gradient(180deg, color-mix(in oklab, var(--tblr-white) 12%, transparent), transparent);
+  background-image: var(--tblr-btn-gradient);
+}
+
+.btn-outline-secondary {
+  --tblr-btn-color: var(--tblr-btn-variant-text, var(--tblr-btn-variant));
+  --tblr-btn-bg: transparent;
+  --tblr-btn-border-color: var(--tblr-btn-variant);
+  --tblr-btn-hover-color: var(--tblr-btn-variant-fg);
+  --tblr-btn-hover-border-color: transparent;
+  --tblr-btn-hover-bg: var(--tblr-btn-variant);
+  --tblr-btn-active-color: var(--tblr-btn-variant-fg);
+  --tblr-btn-active-bg: var(--tblr-btn-variant);
+  --tblr-btn-active-border-color: var(--tblr-btn-variant);
+  --tblr-btn-disabled-color: var(--tblr-btn-variant-text, var(--tblr-btn-variant));
+  --tblr-btn-disabled-bg: transparent;
+  --tblr-btn-disabled-border-color: var(--tblr-btn-variant);
+  --tblr-btn-gradient: none;
+  --tblr-btn-box-shadow: none;
+}
+
+.form-control:disabled {
+  color: var(--tblr-control-disabled-color);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.form-control, .form-select {
+  --tblr-form-control-mobile-font-size: 1rem;
+}
+
+.table {
+  font: inherit;
+}
+
+.form-select {
+  --tblr-form-select-bg-img: var(--tblr-control-select-bg);
+}
+
+</style><style>
+:root {
+  color-scheme: light;
+  --canvas:#eceef1; --paper:#fff; --ink:#1f242c; --sub:#515b68; --quiet:#626b77;
+  --line:#dce1e7; --line-deep:#c9d0d9; --tint:#f6f7f9;
+  --accent:#a53b25; --accent-dark:#862c1a; --accent-soft:#fff1ec;
+  --tabular: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --tblr-body-bg:var(--canvas); --tblr-bg-surface:var(--paper); --tblr-bg-forms:var(--paper);
+  --tblr-body-color:var(--ink); --tblr-secondary-color:var(--quiet); --tblr-body-font-size:.9375rem;
+  --tblr-border-color:var(--line); --tblr-border-color-translucent:var(--line);
+  --tblr-border-radius:5px; --tblr-border-radius-sm:4px; --tblr-border-radius-lg:7px; --tblr-border-width:1px;
+  --tblr-primary:#a53b25; --tblr-primary-rgb:165,59,37; --tblr-secondary:#59626d; --tblr-secondary-rgb:89,98,109;
+}
+* {box-sizing:border-box}
+html { min-width:280px }
+body { margin:0; color:var(--ink); background:var(--canvas); font:14px/1.49 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; -webkit-text-size-adjust:100% }
+button,input,select { font:inherit }
+button { cursor:pointer }
+button:focus-visible,summary:focus-visible,a:focus-visible {outline:2px solid #bb4c34;outline-offset:3px}
+h1,h2,h3,p {margin:0}
+h1 {font-size:clamp(29px,4vw,36px);letter-spacing:-.043em;font-weight:735;line-height:1.13}
+h2 {font-size:21px;letter-spacing:-.025em;font-weight:715;line-height:1.25}
+h3 {font-size:15px;letter-spacing:-.009em;font-weight:700;line-height:1.35}
+small,.tiny {font-size:12px}
+.muted,.smalltext,.desc {color:var(--sub)}
+.smalltext {font-size:12.5px}
+.mono {font-family:var(--tabular)}
+.break {overflow-wrap:anywhere;min-width:0}
+.wrap {width:min(calc(100% - 48px),1120px);margin-inline:auto}
+#shell {display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+#app {flex:1;padding-block:34px 40px;outline:none}
+.skip {position:absolute;left:8px;top:-150px;background:white;color:var(--ink);padding:10px;z-index:5}
+.skip:focus {top:8px}
+.top {background:#181c22;color:white;border-bottom:1px solid #303740}
+.head {display:flex;align-items:center;min-height:62px;gap:40px}
+.logo,.nav {border:0;background:none;color:inherit}
+.logo {display:inline-flex;gap:4px;align-items:center;padding:0;white-space:nowrap;font-size:17px;font-weight:730;letter-spacing:-.045em}
+.logo>span:last-child {color:#b9c0c9;font-weight:610}
+.mark {display:inline-grid;place-items:center;width:34px;height:34px;margin-right:6px;border:1px solid #454c56;border-radius:6px;color:#ffa48c;flex:none}
+.mark svg {width:23px;height:23px}
+.head nav {display:flex;align-self:stretch;gap:22px}
+.nav {align-self:stretch;position:relative;color:#c5cbd3;font-size:13px;font-weight:610;padding:0 2px;white-space:nowrap}
+.nav:hover,.nav.active {color:#fff}
+.head nav .nav.active::after {content:"";position:absolute;height:2px;inset:auto 0 0;background:#f79478}
+.top-method {margin-left:auto}
+.top-method.active {color:#ffa48c}
+footer {font-size:12px;color:var(--quiet);padding:0 0 16px}
+footer .wrap {display:flex;justify-content:space-between;border-top:1px solid var(--line-deep);padding-top:12px;gap:8px}
+
+.pagehead {display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.topline {color:var(--sub);font-size:12px;font-weight:660;margin-bottom:7px}
+.pagehead p {margin-top:5px;color:var(--sub);font-size:13px}
+.head-actions {flex-shrink:0;flex-wrap:wrap}
+.breadcrumb {background:none;border:0;color:inherit;padding:0;text-decoration:underline;text-underline-offset:3px}
+.breadcrumb:hover {color:var(--accent)}
+.panel,.side,.helpbox {background:var(--paper);border:1px solid var(--line-deep);border-radius:8px;min-width:0}
+.panel,.helpbox {padding:24px}
+.rowtitle {display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:15px}
+.rowtitle h2,.rowtitle h3 {margin:0}
+.rule,.divider {border:0;border-bottom:1px solid var(--line);margin:20px 0}
+.actions,.tabsFoot {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tabsFoot {margin-top:22px;padding-top:16px;border-top:1px solid var(--line);justify-content:space-between}
+.btn {--tblr-btn-box-shadow:none;--tblr-btn-border-radius:5px;--tblr-btn-padding-x:.85rem;--tblr-btn-padding-y:.42rem;--tblr-btn-font-size:.8125rem;--tblr-btn-font-weight:660;--tblr-btn-line-height:1.42;gap:5px;min-height:38px;white-space:normal}
+.btn.btn-primary {--tblr-btn-color:#fff;--tblr-btn-bg:var(--accent);--tblr-btn-border-color:var(--accent);--tblr-btn-hover-color:#fff;--tblr-btn-hover-bg:var(--accent-dark);--tblr-btn-hover-border-color:var(--accent-dark);--tblr-btn-active-color:#fff;--tblr-btn-active-bg:var(--accent-dark);--tblr-btn-active-border-color:var(--accent-dark)}
+.btn.btn-outline-secondary {--tblr-btn-color:var(--ink);--tblr-btn-bg:#fff;--tblr-btn-border-color:var(--line-deep);--tblr-btn-hover-color:var(--ink);--tblr-btn-hover-bg:#f0f2f5;--tblr-btn-hover-border-color:#aab2bd;--tblr-btn-active-color:var(--ink);--tblr-btn-active-bg:#e9ecf0;--tblr-btn-active-border-color:#aab2bd}
+.btn.btn-link {--tblr-btn-color:var(--sub);--tblr-btn-hover-color:var(--ink);--tblr-btn-bg:transparent;--tblr-btn-border-color:transparent;text-decoration:none}
+.btn.small {min-height:33px;padding:4px 10px;font-size:12px}
+.btn.danger {color:#9e342b}
+.btn.danger:hover {background:#fcece9}
+
+.work {display:grid;grid-template-columns:minmax(0,1fr) 276px;gap:18px;align-items:start}
+.leftcol {min-width:0}
+.steps {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line-deep);background:var(--paper);border-radius:7px;margin-bottom:12px}
+.step {border:none;border-right:1px solid var(--line);padding:9px 10px;min-height:45px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;background:transparent;color:var(--sub);font-weight:620;font-size:13px}
+.step:first-child {border-radius:6px 0 0 6px}
+.step:last-child {border-right:0;border-radius:0 6px 6px 0}
+.step b {display:grid;place-items:center;flex:none;width:20px;height:20px;border-radius:4px;background:#eff1f4;color:#545e6b;font:600 11px/1 var(--tabular)}
+.step:hover {background:#f5f6f8}
+.step.active {color:var(--accent-dark);background:var(--accent-soft)}
+.step.active::after {position:absolute;content:"";height:2px;background:var(--accent);inset:auto 0 0}
+.step.active b {background:var(--accent);color:white}
+.step.done b {background:#e8ebee;color:#293342}
+.step:focus-visible {z-index:1;outline-offset:-3px}
+.form-heading {margin-bottom:17px}
+.form-heading .desc {font-size:13px;margin-top:3px}
+.fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:13px;row-gap:13px}
+.fields.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.f {display:grid;gap:4px;align-content:start;min-width:0;font-size:13px;font-weight:630;line-height:1.35}
+.f.full {grid-column:1/-1}
+.f small {font-weight:480}
+.form-control,.form-select {--tblr-input-padding-y:.47rem;--tblr-input-padding-x:.63rem;min-width:0;min-height:39px;font-size:13px;border-color:#c8ced7;background-color:var(--paper);font-weight:470}
+.form-control::placeholder {color:#717985;opacity:1}
+.form-control:focus,.form-select:focus {outline:0;border-color:#a64b37;box-shadow:0 0 0 3px #a53b2526}
+[aria-invalid="true"].form-control,[aria-invalid="true"].form-select {border-color:#b34432}
+.field-help {margin:3px 0 10px}
+.err {color:#9f2f25}
+.errbox {background:#fff1ee;color:#84271b;border-left:3px solid #b34432;padding:8px 12px;margin:0 0 12px;font-size:13px}
+.side {position:sticky;top:14px}
+.side-head {padding:15px 16px}
+.side-head .topline {margin-bottom:3px}
+.side-head h3 {font-size:18px}
+.side-head p {font-size:12px;color:var(--sub);margin-top:3px}
+.side-lines {padding:0 16px;border-top:1px solid var(--line)}
+.line {display:flex;justify-content:space-between;gap:8px;padding:9px 0;font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line)}
+.line:last-child {border-bottom:0}
+.line strong {font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.side .storage {padding:11px 16px;color:var(--sub);font-size:12px;background:var(--tint);border-top:1px solid var(--line);border-radius:0 0 7px 7px}
+.storage .dot {display:inline-block;width:6px;height:6px;border-radius:50%;background:#518363;vertical-align:1px;margin-right:6px}
+.storage .dot.warn {background:#aa522d}
+.units {display:grid;gap:0;border-block:1px solid var(--line)}
+.unit {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:end;column-gap:13px;padding:12px 0}
+.unit + .unit {border-top:1px solid var(--line)}
+.unit .f>.unitlabel {display:flex;justify-content:space-between;align-items:center;gap:4px}
+.unit .weight {font:500 11px var(--tabular);color:var(--sub);white-space:nowrap}
+.checkbox {display:flex;align-items:start;gap:8px;padding:8px 0;font-size:13px}
+.checkbox input {margin:3px 0 0;accent-color:var(--accent);width:16px;height:16px;flex-shrink:0}
+.checkbox+.checkbox {border-top:1px solid var(--line)}
+
+.filter-label {display:flex;align-items:center;gap:8px;color:var(--sub);font-size:12px;white-space:nowrap}
+.filter-label .filter {min-width:min(225px,100%);width:100%}
+.cars {border-top:1px solid var(--line)}
+.empty {padding:32px 0;text-align:center}
+.empty strong {font-size:15px;display:block;margin-bottom:3px}
+.carrow {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1fr) max-content;gap:10px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.carrow:last-child {border-bottom:0;padding-bottom:0}
+.carrow h3 {font-size:15px}
+.subline {font-size:12px;color:var(--sub)}
+.car-spec {font-size:13px;font-variant-numeric:tabular-nums}
+.car-labels {font-weight:650;font-size:11px;color:var(--sub)}
+.pill {display:inline-flex;align-items:center;justify-content:center;justify-self:start;max-width:100%;border-radius:4px;color:#4d5866;background:#edf0f3;padding:3px 7px;font-size:11.5px;font-weight:690;text-align:center}
+.c0 {color:#27583b;background:#e8f4eb}.c1 {color:#73450a;background:#fff0d6}.c2 {color:#884523;background:#ffece0}.c3 {color:#8e2c29;background:#fce9e7}
+
+.resulthead {display:grid;grid-template-columns:110px 1fr;gap:16px;margin-bottom:15px;align-items:stretch}
+.resultcopy {align-self:center}
+.resultcopy h2 {margin-top:5px;font-size:clamp(20px,3vw,26px)}
+.score {display:flex;flex-wrap:wrap;align-content:center;align-items:baseline;gap:4px 5px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--tone);border-radius:5px;background:var(--tint);font-variant-numeric:tabular-nums}
+.score b {font-weight:725;font-size:33px;line-height:1;letter-spacing:-.06em}
+.score span {font-size:13px;color:var(--sub)}
+.score small {width:100%;color:var(--sub);font-size:11px}
+.resultcopy p {margin-top:4px}
+.note {padding:9px 11px;background:var(--tint);color:var(--sub);border-left:2px solid #aeb8c3;margin:10px 0;font-size:13px}
+.note.warn {background:#fff5e3;border-color:#b78126;color:#663e11}
+.note.bad {background:#ffefeb;border-color:#b34b39;color:#7f2e21}
+.resultsec {margin-top:18px}
+.resultsec+h3,.metricrow:first-of-type {margin-top:7px}
+.metricrow {display:grid;grid-template-columns:minmax(145px,.8fr) minmax(30px,1fr) 28px;gap:10px;align-items:center;font-size:13px;padding:5px 0}
+.metricrow b {text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+.bar {height:6px;border-radius:3px;background:#e6e9ed;overflow:hidden}
+.bar i {height:100%;display:block;background:#9c4a36;border-radius:3px}
+.reasonlist {padding-left:19px;margin:4px 0 10px;font-size:13px}
+.reasonlist li+li {margin-top:3px}
+.money {font-variant-numeric:tabular-nums;white-space:nowrap;font-size:21px;font-weight:715}
+.financial p {margin-top:5px}
+.scroll {max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:5px}
+.table {width:100%;margin-bottom:0;font-size:13px}
+.table th,.table td {text-align:left;padding:8px 11px;vertical-align:middle;border-bottom:1px solid var(--line)}
+.table thead th {font-size:12px;color:var(--sub);background:#f2f4f6;vertical-align:top}
+.table tbody tr:last-child>* {border-bottom:none}
+.table th[scope="row"] {font-weight:630}
+.table small {color:var(--sub);font-size:12px}
+.compare th:first-child {min-width:140px}
+.compare th:not(:first-child) {min-width:150px}
+.compare thead .btn {margin-top:3px}
+.table .amount {font-variant-numeric:tabular-nums;white-space:nowrap}
+details {border:1px solid var(--line);border-radius:5px;margin:9px 0;font-size:13px;padding:9px 11px}
+summary {font-weight:650;cursor:pointer}
+details p {margin-top:8px}
+details ul {padding-left:19px;margin-bottom:0}
+.method {display:grid;gap:12px;max-width:850px}
+.helpbox h2 {margin-bottom:10px}
+.helpbox .scroll,.helpbox p {margin:8px 0}
+.formshade {padding:15px;background:var(--tint);border:1px solid var(--line);border-radius:6px;margin-top:13px}
+.formshade .fields {margin-top:9px}
+#msg:not(:empty) {position:fixed;bottom:15px;right:15px;max-width:calc(100vw - 30px);z-index:3;padding:8px 12px;border-radius:5px;background:#242a33;color:white;box-shadow:0 4px 12px #242a3326;font-size:13px}
+
+@media (max-width:880px) {.work {grid-template-columns:minmax(0,1fr) 230px;gap:12px}.wrap{width:min(calc(100% - 32px),1120px)}.panel,.helpbox{padding:18px}.head{gap:26px}.fields {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:650px) {
+  .wrap {width:calc(100% - 24px)}
+  .head {display:grid;grid-template-columns:1fr max-content;gap:0 8px;min-height:0}
+  .logo {grid-column:1;grid-row:1;justify-self:start;min-height:54px}
+  .top-method {grid-column:2;grid-row:1;min-height:54px}
+  .head nav {grid-row:2;grid-column:1/-1;gap:18px;min-height:38px}
+  #app {padding-block:20px 26px}
+  .pagehead {margin-bottom:14px;align-items:start;gap:10px}
+  .work {grid-template-columns:1fr}
+  .side {position:static}
+  .side-lines {display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+  .line {font-size:12px}
+  .side-lines .line:nth-last-child(2) {border-bottom:0}
+  .panel,.helpbox {padding:15px}
+  .step {gap:5px;padding:6px 2px;font-size:11.5px;min-height:41px}
+  .step b {width:16px;height:17px;font-size:9.5px}
+  .fields,.fields.two {column-gap:9px;row-gap:11px}
+  .form-control,.form-select {font-size:16px}
+  .field-help,.f {font-size:12px}
+  .carrow {grid-template-columns:minmax(0,1fr) max-content}
+  .carrow .actions {grid-column:1/-1}
+  .carrow .pill {grid-column:2;grid-row:1;justify-self:end}
+  .carrow .car-spec {grid-column:1/-1}
+  .car-labels {display:none}
+  .filter-label {align-items:stretch;flex-direction:column;gap:3px;white-space:normal}
+  .filter-label .filter {min-width:0}
+  .head-actions {justify-content:flex-end;align-self:center}
+  .head-actions .btn {min-height:34px;font-size:12px;padding:4px 8px}
+  footer .wrap {flex-wrap:wrap}
+}
+@media (max-width:355px) {.fields:not(.keep-columns),.fields.two,.unit {grid-template-columns:1fr}.unit .f+.f {margin-top:6px}.step {font-size:10px;gap:3px}.step b{width:13px}.resulthead{grid-template-columns:84px 1fr;gap:10px}.score{padding:7px}.side-lines{grid-template-columns:1fr}.side-lines .line:nth-last-child(2){border-bottom:1px solid var(--line)}}
+:root {
+  --tblr-body-font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --tblr-font-weight-medium:600;--tblr-btn-input-font-size:.8125rem;
+  --tblr-btn-input-line-height:1.35;--tblr-btn-input-padding-y:.42rem;--tblr-btn-input-padding-x:.65rem;
+  --tblr-btn-input-fg:var(--ink);--tblr-btn-input-bg:var(--paper);--tblr-btn-input-border-radius:5px;
+  --tblr-shadow-input:none;--tblr-focus-ring-width:2px;--tblr-focus-ring-color:#a53b25;--tblr-focus-ring-offset:2px;
+  --tblr-tertiary:var(--quiet);--tblr-link-color:var(--sub);--tblr-link-hover-color:var(--ink);
+  --tblr-btn-input-focus-border-color:var(--accent);--tblr-border-active-color:#aab2bd;
+  --tblr-fill-quaternary:#f2f4f6;--tblr-hover-bg:#f0f2f5;
+}
+.btn.btn-link {color:var(--tblr-btn-color)}
+.btn.btn-link:hover {color:var(--tblr-btn-hover-color)}
+.btn.danger {--tblr-btn-color:#9e342b;--tblr-btn-hover-color:#84261c}
+.table {border-collapse:collapse}
+.form-select {--tblr-form-select-bg-img:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23515b68' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m3 6 5 5 5-5'/%3e%3c/svg%3e")}
+.market-details {margin-top:15px;background:#fafbfc}
+.market-details summary .muted {font-weight:500;font-size:12px}
+.market-details[open] .fields {margin-top:8px}
+@media (max-width:430px) {
+  .pagehead {flex-wrap:wrap}
+  .head-actions {justify-content:flex-start;max-width:100%}
+  .carrow .actions {max-width:100%}
+  .nav {min-height:37px}
+}
+@media (max-width:520px) {
+  .unit {grid-template-columns:1fr;row-gap:6px}
+  .unit .f+.f {margin-top:0}
+  .step b {display:none}
+  .step {font-size:12px}
+}
+
+</style>
+</head>
+<body>
+  <a href="#app" class="skip">К содержанию</a>
+  <div id="shell">
+    <header class="top">
+      <div class="wrap head">
+        <button type="button" class="logo" data-act="home" aria-label="Контур Авто, гараж">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18M5 15l2-5 3-3h4l3 3 2 5M5 15h14M5 15v2m14-2v2M8 12h8"/></svg></span>
+          Контур<span>Авто</span>
+        </button>
+        <nav aria-label="Разделы">
+          <button type="button" class="nav" data-act="home">Гараж</button>
+          <button type="button" class="nav" data-act="compare">Сравнение</button>
+          <button type="button" class="nav" data-act="catalog">Справочник</button>
+        </nav>
+        <button type="button" class="nav top-method" data-act="method">Методика</button>
+      </div>
+    </header>
+    <main id="app" class="wrap" tabindex="-1"></main>
+    <footer><div class="wrap"><span>Контур Авто</span><span>Учебная версия · запросов в реестры нет</span></div></footer>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <noscript>Для расчёта включите JavaScript в браузере.</noscript>
+  <script>
+/* AutoForm. Расчётная модель, редакция 1.0; все расценки учебные. */
+const Model=(()=>{
+const keys=['engine','gear','body','suspension','electric','cabin'];
+const names=['Двигатель','Коробка передач','Кузов','Подвеска','Электрооборудование','Салон'];
+const weights=[.30,.25,.20,.10,.10,.05];
+const states=['Хорошее состояние','Небольшие замечания','Нужна диагностика','Требуется ремонт'];
+const rates=[[0,3500,6500,95000],[0,4500,10000,120000],[0,25000,4500,85000],[0,3500,5000,35000],[0,2500,3500,26000],[0,10000,2500,24000]];
+const severity=[12,25,40];const legal={restriction:'Ограничение регистрации',pledge:'Залог',vinMismatch:'Несоответствие VIN документам',crash:'Серьёзное ДТП',odometer:'Подозрение на скрученный пробег'};
+const titles=['Рекомендуется к покупке','Рекомендуется после диагностики','Рекомендуется торг или дополнительная проверка','Не рекомендуется к покупке'];
+const round=x=>Math.round(x),clamp=x=>Math.min(100,Math.max(0,x)),clean=x=>String(x??'').trim();
+const number=x=>clean(x)===''?NaN:Number(x);const whole=x=>Number.isSafeInteger(number(x));
+const id=()=>(typeof crypto!=='undefined'&&crypto.randomUUID)?crypto.randomUUID():'v'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+const catalogue=()=>[
+ {id:'hj',brand:'Haval',model:'Jolion',generation:'I',faults:[{id:'hj1',unit:'gear',name:'Рывки при переключении роботизированной КПП',cost:10000,sev:1},{id:'hj2',unit:'electric',name:'Нестабильная работа электрооборудования',cost:6000,sev:0}]},
+ {id:'ct',brand:'Chery',model:'Tiggo 4',generation:'I',faults:[{id:'ct1',unit:'suspension',name:'Посторонний шум в подвеске',cost:14000,sev:0},{id:'ct2',unit:'gear',name:'Вибрация трансмиссии при разгоне',cost:18000,sev:1}]},
+ {id:'gc',brand:'Geely',model:'Coolray',generation:'I',faults:[{id:'gc1',unit:'gear',name:'Задержка при включении передачи',cost:16000,sev:1},{id:'gc2',unit:'body',name:'Следы коррозии на кромках кузова',cost:22000,sev:1}]}];
+const empty=()=>({id:id(),brand:'',model:'',year:'',km:'',price:'',owners:'',vin:'',drive:'',trim:'',gearbox:'',fuel:'',market:'',liquidity:'',note:'',asof:new Date().getFullYear(),tech:Object.fromEntries(keys.map(k=>[k,''])),comments:Object.fromEntries(keys.map(k=>[k,''])),legal:Object.fromEntries(Object.keys(legal).map(k=>[k,'?'])),faults:[],example:false});
+const demo=()=>Object.assign(empty(),{brand:'Haval',model:'Jolion',year:'2022',km:'64000',price:'1850000',owners:'2',gearbox:'Роботизированная',fuel:'Бензиновый',asof:2026,tech:{engine:'0',gear:'2',body:'1',suspension:'0',electric:'0',cabin:'1'},legal:{restriction:'no',pledge:'no',vinMismatch:'no',crash:'no',odometer:'?'},comments:{engine:'',gear:'Проверить работу роботизированной коробки перед покупкой.',body:'Косметические замечания.',suspension:'',electric:'',cabin:'Замечания по отделке.'},example:true});
+const match=(c,cat)=>cat.find(x=>clean(x.brand).toLowerCase()===clean(c.brand).toLowerCase()&&clean(x.model).toLowerCase()===clean(c.model).toLowerCase());
+function validate(c){
+ const e={};if(!clean(c.brand))e.brand='Укажите марку.';if(!clean(c.model))e.model='Укажите модель.';
+ if(!whole(c.year)||+c.year<1886||+c.year>new Date().getFullYear())e.year='Введите год от 1886 до '+new Date().getFullYear()+'.';
+ if(!whole(c.km)||+c.km<0)e.km='Введите пробег целым числом, от нуля.';if(!whole(c.price)||+c.price<=0)e.price='Цена должна быть положительным целым числом.';
+ if(clean(c.owners)&&(!whole(c.owners)||+c.owners<1))e.owners='Укажите целое число владельцев от одного.';
+ if(clean(c.market)&&(!whole(c.market)||+c.market<=0))e.market='Цена аналога должна быть больше нуля.';
+ if(clean(c.vin)&&!/^[A-HJ-NPR-Z0-9]{17}$/i.test(clean(c.vin)))e.vin='VIN: 17 латинских букв и цифр без I, O и Q. Либо оставьте поле пустым.';
+ keys.forEach((k,i)=>{if(!['0','1','2','3'].includes(c.tech[k]))e['tech.'+k]='Выберите состояние: '+names[i].toLowerCase()+'.';});return e;
+}
+const classify=r=>r<=30?0:r<=55?1:r<=75?2:3;
+function calc(c,cat){
+ const errors=validate(c);if(Object.keys(errors).length)return{errors};
+ const asof=Math.max(+c.year,Number(c.asof)||new Date().getFullYear()),age=asof-+c.year,km=+c.km,price=+c.price;
+ const model=match(c,cat),items=(model?.faults||[]).filter(f=>c.faults.includes(f.id));
+ const group={T:0,L:0,E:0,M:0},con=[],expenses=[],issues=[],missing=[],critical=[];
+ const add=(g,n,s)=>{if(n){group[g]+=n;con.push({g,n,s})}};
+ const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
+ keys.forEach((k,i)=>{let st=+c.tech[k],cost=rates[i][st];add('T',st/3*100*weights[i],names[i]+': '+states[st].toLowerCase());
+ const same=items.filter(f=>f.unit===k);let marked=same.reduce((a,f)=>a+f.cost,0);let sum=Math.max(cost,marked);
+ if(sum)expenses.push({s:names[i],note:same.length?'Симптомы: '+same.map(f=>f.name).join('; ')+'; учтена большая из оценки узла и суммы отмеченных работ.':states[st],cost:sum});
+ if(st>=2)issues.push((st===2?'Пройти диагностику: ':'Уточнить объём ремонта: ')+names[i].toLowerCase()+'.');});
+ for(let k of Object.keys(legal)){if(c.legal[k]==='?')missing.push(legal[k]);if(k==='crash'&&c.legal[k]==='minor')add('L',10,'Отмечено небольшое ДТП');if(c.legal[k]==='yes'){
+ if(['restriction','pledge','vinMismatch'].includes(k)){critical.push(legal[k]);add('L',100,legal[k]);}
+ else add('L',k==='crash'?45:30,legal[k]);}}
+ if(clean(c.owners)){if(+c.owners>=4)add('L',Math.min(30,(+c.owners-3)*10),'Количество владельцев: '+c.owners);}else missing.push('Количество владельцев');
+ const repair=expenses.reduce((a,e)=>a+e.cost,0);
+ if(clean(c.market)){let delta=(price/+c.market-1)*100;if(delta>0)add('E',Math.min(40,delta*2),'Цена выше указанного ориентира на '+round(delta)+'%');}
+ else missing.push('Цена сопоставимого автомобиля');
+ if(age>=8)add('E',Math.min(25,(age-7)*3),'Возраст: '+age+' лет на год оценки');
+ if(km>Math.max(15000,age*15000))add('E',Math.min(25,(km/Math.max(15000,age*15000)-1)*30),'Пробег выше учебного ориентира 15 000 км в год');
+ if(repair)add('E',Math.min(50,repair/price*250),'Расходы по введённым признакам: '+money(repair));
+ if(c.liquidity==='low')add('E',20,'Отмечена низкая ликвидность модели');if(!c.liquidity)missing.push('Ликвидность');
+ if(!model)missing.push('Модель отсутствует в справочнике');
+ items.forEach(f=>add('M',severity[f.sev],f.name));
+ const scores=Object.fromEntries(Object.entries(group).map(([k,v])=>[k,clamp(round(v))]));const r=round(.4*scores.T+.3*scores.L+.2*scores.E+.1*scores.M);
+ const band=classify(r);const mustInspect=keys.some(k=>+c.tech[k]>=2)||c.legal.crash==='yes'||c.legal.odometer==='yes'; const final=critical.length?3:(band===0&&mustInspect?1:band);
+ if(c.legal.odometer==='yes')issues.push('Сопоставить заявленный пробег с историей обслуживания.');if(c.legal.crash==='yes')issues.push('Проверить восстановление кузова после ДТП.');if(critical.length)issues.unshift('Не переходить к сделке: '+critical.join('; ').toLowerCase()+'.');
+ const legalMissing=Object.keys(c.legal).some(k=>c.legal[k]==='?')||!clean(c.owners);
+ return {scores,r,band,final,title:titles[final],critical,con,expenses,repair,missing,issues,preliminary:missing.length>0,legalMissing,mustInspect,modelKnown:!!model};
+}
+return{keys,names,weights,states,rates,severity,legal,titles,clean,empty,demo,match,validate,calc,classify,catalogue,id};
+})();if(typeof module!=='undefined'&&module.exports)module.exports=Model;
+</script><script>
+(()=>{'use strict';
+const A=document.getElementById('app'),M=Model,K='kontur-auto:v1',KCAT='kontur-auto:directory:v1';
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]),fmt=x=>new Intl.NumberFormat('ru-RU').format(x),rub=x=>fmt(x)+' ₽';
+const shortDate=x=>new Date(x).toLocaleDateString('ru-RU',{day:'numeric',month:'short',year:'numeric'});const unit=(x,unit)=>String(x??'')!==''?fmt(+x)+' '+unit:'Не указано';
+let storeOK=true,corrupt=false;
+function read(k,def){try{let v=localStorage.getItem(k);return v===null?def:JSON.parse(v);}catch{storeOK=false;corrupt=true;return def;}}
+let db=read(K,{cars:[],sel:[]}),cat=read(KCAT,M.catalogue());if(!Array.isArray(db?.cars)||!Array.isArray(db?.sel)||!Array.isArray(cat)){db={cars:[],sel:[]};cat=M.catalogue();storeOK=false;corrupt=true;}
+const steps=['Карточка','Осмотр','Документы','Результат'],riskNames={T:'Технический',L:'Юридический',E:'Экономический',M:'Модельный'};
+let page='home',current=null,step=0,errs={},filter='',catId='',editFault=null,catForm='',timer,notice='';
+const clone=x=>JSON.parse(JSON.stringify(x));
+function save(){try{if(corrupt)return false;localStorage.setItem(K,JSON.stringify(db));localStorage.setItem(KCAT,JSON.stringify(cat));storeOK=true;return true;}catch{storeOK=false;return false;}}
+function toast(x){let n=document.getElementById('msg');n.textContent=x;clearTimeout(timer);timer=setTimeout(()=>n.textContent='',3600);}
+const btn=(a,t,cl='',attrs='')=>'<button type="button" class="btn '+(cl.includes('main')?'btn-primary':cl.includes('danger')?'btn-link':'btn-outline-secondary')+' '+cl+'" data-act="'+a+'" '+attrs+'>'+t+'</button>';
+const actid=(id)=>'data-id="'+esc(id)+'"';
+const el=(x)=>document.getElementById(x);
+const section=(ey,title,sub='',actions='')=>'<div class="pagehead"><div>'+(ey?'<div class="topline">'+ey+'</div>':'')+'<h1 class="break">'+title+'</h1>'+(sub?'<p>'+sub+'</p>':'')+'</div>'+(actions?'<div class="actions head-actions">'+actions+'</div>':'')+'</div>';
+const heading=(title,desc='')=>'<div class="form-heading"><h2>'+title+'</h2>'+(desc?'<p class="desc">'+desc+'</p>':'')+'</div>';
+const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);function set(o,p,v){const k=p.split('.');k.length===1?o[k[0]]=v:o[k[0]][k[1]]=v;}
+const options=(a,v)=>a.map(y=>{const [k,t]=Array.isArray(y)?y:[y,y];return '<option value="'+esc(k)+'" '+(String(v)===String(k)?'selected':'')+'>'+esc(t)+'</option>';}).join('');
+const field=(p,title,at='',list=null,cls='',hint='',labelHtml=false)=>{let v=get(current.c,p),er=errs[p],attrs='id="f-'+esc(p)+'" data-p="'+esc(p)+'" aria-invalid="'+(!!er)+'"'+(er?' aria-describedby="e-'+esc(p)+'"':'');return '<label class="f '+cls+'" for="f-'+esc(p)+'">'+(labelHtml?title:'<span>'+title+'</span>')+(list?'<select class="form-select" '+attrs+' '+at+'>'+options(list,v)+'</select>':'<input class="form-control" '+attrs+' '+at+' value="'+esc(v)+'">')+(er?'<small class="err" id="e-'+esc(p)+'">'+esc(er)+'</small>':hint?'<small class="muted">'+esc(hint)+'</small>':'')+'</label>';};
+function persist(){if(!current)return;current.updated=Date.now();const i=db.cars.findIndex(x=>x.c.id===current.c.id);if(i<0)db.cars.unshift(current);else db.cars[i]=current;save();}
+function status(entry){if(entry.r)return db.sel.includes(entry.c.id)?'В сравнении':'Оценена';const c=entry.c;return Object.keys(M.validate(c)).length===0?'Готова к оценке':(c.brand||c.model||c.price?'Заполнена частично':'Черновик');}
+function cardName(c){return [c.brand,c.model].map(x=>M.clean(x)).filter(Boolean).join(' ')||'Новый автомобиль';}
+function nav(p){page=p;errs={};notice='';render();window.scrollTo(0,0);}
+function active(){document.querySelectorAll('header .nav').forEach(x=>{let on=x.dataset.act===(page==='edit'?'home':page);x.classList.toggle('active',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});}
+function houseRows(){const v=filter.trim().toLowerCase(),cars=db.cars.filter(x=>(cardName(x.c)+' '+x.c.year).toLowerCase().includes(v));if(!cars.length)return '<div class="empty"><strong>'+(v?'Ничего не найдено':'Гараж пока пуст')+'</strong><span class="muted tiny">'+(v?'Поищите по марке, модели или году.':'Добавьте автомобиль из объявления или откройте пример.')+'</span></div>';return '<div class="carrow car-labels" aria-hidden="true"><span>Автомобиль</span><span>Год · пробег · цена</span><span>Оценка</span><span></span></div>'+cars.map(x=>'<article class="carrow"><div><h3 class="break">'+esc(cardName(x.c))+'</h3><span class="subline">'+esc(status(x))+' · '+shortDate(x.updated)+'</span></div><div class="car-spec">'+[x.c.year||'—',x.c.km===''?'—':unit(x.c.km,'км'),x.c.price===''?'—':unit(x.c.price,'₽')].join(' · ')+'</div>'+(x.r?'<span class="pill c'+x.r.final+'">'+x.r.r+' / 100 · '+['Покупка','Диагностика','Торг','Отказ'][x.r.final]+'</span>':'<span class="pill">Без оценки</span>')+'<div class="actions">'+btn('open','Открыть','small',actid(x.c.id))+(x.r?btn('pick',db.sel.includes(x.c.id)?'✓ В сравнении':'+ Сравнить','small',actid(x.c.id)):'')+btn('delete','Удалить','small danger',actid(x.c.id))+'</div></article>').join('');}
+function home(){return section('','Гараж','Карточки и результаты осмотра.',btn('demo','Открыть пример')+btn('new','+ Автомобиль','main'))+'<section class="panel"><div class="rowtitle"><h2>Автомобили</h2><label class="filter-label">Поиск <input id="filter" class="form-control filter" type="search" value="'+esc(filter)+'" placeholder="Марка, модель или год"></label></div><div id="rows" class="cars">'+houseRows()+'</div></section>';}
+function newEntry(ex=false){current={c:ex?M.demo():M.empty(),r:null,updated:Date.now()};step=0;if(ex)persist();nav('edit');}
+function sidebar(){const c=current.c,e=M.validate(c),basic=['brand','model','year','km','price'].filter(k=>!e[k]).length,n=M.keys.filter(k=>c.tech[k]!=='').length,legal=Object.values(c.legal).filter(v=>v!=='?').length;const saved=db.cars.some(x=>x.c.id===c.id),meta=[c.year, c.km!==''?unit(c.km,'км'):'', c.price!==''?unit(c.price,'₽'):''].filter(Boolean).join(' · ');return '<aside class="side" aria-label="Сведения о карточке"><div class="side-head"><div class="topline">Карточка осмотра</div><h3 class="break">'+esc(cardName(c))+'</h3>'+(meta?'<p>'+esc(meta)+'</p>':'')+'</div><div class="side-lines"><div class="line"><span>Данные автомобиля</span><strong>'+basic+' / 5</strong></div><div class="line"><span>Осмотрено узлов</span><strong>'+n+' / 6</strong></div><div class="line"><span>Проверено сведений</span><strong>'+legal+' / 5</strong></div><div class="line"><span>Год оценки</span><strong>'+esc(c.asof)+'</strong></div></div><p class="storage"><span class="dot '+(storeOK?'':'warn')+'" aria-hidden="true"></span>'+(storeOK?(saved?'Сохранено в этом браузере':'Автосохранение в этом браузере'):'Сохранение недоступно')+'</p></aside>'; }
+
+function baseForm(){const c=current.c;let brands=[...new Set(cat.map(x=>x.brand))],mods=cat.filter(x=>M.clean(x.brand).toLowerCase()===M.clean(c.brand).toLowerCase()).map(x=>x.model);
+return heading('Данные автомобиля','Поля со звёздочкой нужны для расчёта.')+'<div class="fields keep-columns">'+field('brand','Марка *','list="brands" maxlength="60" placeholder="Haval"')+field('model','Модель *','list="models" maxlength="80" placeholder="Jolion"')+field('year','Год выпуска *','type="number" min="1886" max="'+new Date().getFullYear()+'" placeholder="2022"')+field('km','Пробег, км *','type="number" min="0" placeholder="64 000"')+field('price','Цена, ₽ *','type="number" min="1" placeholder="1 850 000"')+field('owners','Количество владельцев','type="number" min="1" placeholder="Неизвестно"')+field('fuel','Тип двигателя','',[['','Не указано'],'Бензиновый','Дизельный','Гибридный','Электрический','Газовый','Другой'])+field('gearbox','Коробка передач','',[['','Не указано'],'Механическая','Автоматическая','Роботизированная','Вариатор','Другая'])+field('drive','Привод','',[['','Не указано'],'Передний','Задний','Полный'])+field('trim','Комплектация','maxlength="100" placeholder="Если известна"')+field('vin','VIN','maxlength="17" autocapitalize="characters" spellcheck="false" placeholder="Необязательно"')+field('note','Заметка по объявлению','maxlength="500" placeholder="Что уточнить на осмотре"',null,'full')+'</div><datalist id="brands">'+options(brands,'')+'</datalist><datalist id="models">'+options(mods,'')+'</datalist><details class="market-details" '+(c.market!==''||c.liquidity!==''?'open':'')+'><summary>Цена аналога и ликвидность <span class="muted">· необязательно</span></summary><p class="smalltext field-help">Если нашли аналог того же года и комплектации, укажите его цену.</p><div class="fields two">'+field('market','Цена аналога, ₽','type="number" min="1" placeholder="Если известна"')+field('liquidity','Ликвидность по вашей оценке','',[['','Не проверена'],['normal','Обычная или высокая'],['low','Низкая']])+'</div></details>';}
+function techForm(){const c=current.c,model=M.match(c,cat);return heading('Осмотр автомобиля','Для расчёта нужно указать состояние всех шести узлов.')+'<div class="units">'+M.keys.map((k,i)=>'<div class="unit">'+field('tech.'+k,'<span class="unitlabel">'+esc(M.names[i])+' <span class="weight" title="Вес узла">'+Math.round(M.weights[i]*100)+'%</span></span>','',[['','Не осмотрено'],...M.states.map((s,i)=>[i,s])],'','',true)+field('comments.'+k,'Заметка','maxlength="220" placeholder="Необязательно"')+'</div>').join('')+'</div><hr class="divider"><h3>Симптомы из справочника</h3><p class="smalltext field-help">Отметьте только то, что заметили на осмотре. Расценки учебные.</p>'+(model?(model.faults.length?model.faults.map(f=>'<label class="checkbox"><input type="checkbox" data-fault="'+esc(f.id)+'" '+(c.faults.includes(f.id)?'checked':'')+'><span>'+esc(f.name)+'<br><span class="smalltext">'+esc(M.names[M.keys.indexOf(f.unit)])+' · '+rub(f.cost)+'</span></span></label>').join(''):'<p class="note">Для модели нет записей о симптомах.</p>'):'<p class="note">Этой модели нет в справочнике. Осмотр всё равно можно оценить.</p>');}
+function docsForm(){const labels={restriction:'Есть ограничение регистрации?',pledge:'Автомобиль в залоге?',vinMismatch:'VIN не совпадает с документами?',crash:'Сведения о ДТП',odometer:'Есть подозрение на скрученный пробег?'};return heading('История и документы','Внесите результаты своих проверок. Этот файл не обращается в реестры.')+'<div class="fields two">'+Object.keys(M.legal).map(k=>field('legal.'+k,labels[k],'',k==='crash'?[['?','Не проверено'],['no','ДТП не выявлено'],['minor','Небольшое ДТП'],['yes','Серьёзное ДТП']]:[['?','Не проверено'],['no','Нет'],['yes','Да']])).join('')+'</div><p class="note warn">Залог, запрет регистрации или несовпадение VIN означают отказ от покупки независимо от итогового балла.</p>';}
+function refBox(){return '<details><summary>Сверить с иллюстрацией в курсовой</summary><p>Таблица 3.2 и рисунок 3.6: Haval Jolion 2022, 64 000 км, 1 850 000 ₽, два владельца. В примере: <strong>46 баллов, после диагностики</strong>; на рисунке указано 45 000 ₽ расходов и показатели 8 / 0 / 12 / 26.</p><p>Эти показатели дают 46 при сложении, но 8,2 при подстановке как T, L, E и M в формулу §2.2.1. В работе не указано, что это уже взвешенные вклады; при трактовке как вкладов 26 превышает максимальный вклад M в 10 баллов. Поэтому здесь пример сохранён как справочный, а при изменении данных всегда выполняется расчёт по формуле. Диагностика КПП остаётся отдельной причиной рекомендации.</p></details>';}
+function result(){const c=current.c,r=current.r;if(!r)return '<h2>Сначала завершите осмотр</h2>'+btn('run','Рассчитать оценку','main');const tone=['#5f805f','#a7762d','#ba6535','#a54c49'][r.band];return '<div class="resulthead"><div class="score" style="--tone:'+tone+'"><b>'+r.r+'</b><span>/ 100</span><small>Балл риска</small></div><div class="resultcopy"><span class="pill c'+r.final+'">'+(r.critical.length?'Критический признак':r.preliminary?'Предварительная оценка':'Осмотр завершён')+'</span><h2>'+esc(r.title)+'</h2><p class="smalltext">Чем выше балл, тем выше риск.</p></div></div>'+(r.critical.length?'<p class="note bad"><strong>Не переходите к сделке.</strong> '+esc(r.critical.join('; '))+'.</p>':'')+(r.mustInspect&&r.final!==r.band?'<p class="note warn">Балл низкий, но на осмотре отмечен признак, который нужно проверить на диагностике.</p>':'')+(r.legalMissing?'<p class="note warn">Часть сведений о документах не проверена. Оценка предварительная.</p>':'')+'<h3 class="resultsec">Риск по группам</h3>'+Object.entries(r.scores).map(([k,v])=>'<div class="metricrow"><span>'+riskNames[k]+' <small class="muted">'+({T:40,L:30,E:20,M:10}[k])+'%</small></span><span class="bar" aria-hidden="true"><i style="width:'+v+'%"></i></span><b>'+v+'</b></div>').join('')+'<p class="smalltext mono">0,4 × '+r.scores.T+' + 0,3 × '+r.scores.L+' + 0,2 × '+r.scores.E+' + 0,1 × '+r.scores.M+' ≈ '+r.r+' (до целого)</p><hr class="divider"><h3>Что повлияло на оценку</h3>'+(r.con.length?'<ul class="reasonlist">'+r.con.map(x=>'<li>'+esc(x.s)+'</li>').join('')+'</ul>':'<p class="smalltext">По введённым данным повышающих факторов нет.</p>')+(r.issues.length?'<h3>Что проверить до сделки</h3><ul class="reasonlist">'+r.issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(['?','yes'].includes(c.legal.odometer)?'<p class="smalltext">Сверьте пробег и историю обслуживания с документами.</p>':'')+'<hr class="divider"><div class="financial"><div class="rowtitle"><h3>Расходы на ремонт</h3><span class="money">'+rub(r.repair)+'</span></div>'+(r.expenses.length?'<div class="scroll"><table class="table"><thead><tr><th scope="col">Узел / работы</th><th scope="col">Ориентир</th></tr></thead><tbody>'+r.expenses.map(x=>'<tr><td>'+esc(x.s)+'<br><small>'+esc(x.note)+'</small></td><td class="amount">'+rub(x.cost)+'</td></tr>').join('')+'</tbody></table></div>':'<p class="smalltext">По отмеченным признакам расходы не начислены.</p>')+'<p class="smalltext">Учебные расценки, не смета сервиса.</p></div>'+(r.missing.length?'<details><summary>Что не проверено ('+r.missing.length+')</summary><ul>'+r.missing.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details>':'')+(c.example?refBox():'')+'<div class="tabsFoot">'+btn('home','В гараж')+btn('toCompare','Добавить к сравнению','main')+'</div>';}
+function edit(){const c=current.c,created=!c.brand&&!c.model,crumb='<button class="breadcrumb" type="button" data-act="home">Гараж</button> / Осмотр';return section(crumb,created?'Новая карточка':esc(cardName(c)),c.example?'Пример из §3.3 курсовой. Данные можно изменить.':'',created?btn('demo','Открыть пример'):(!c.example?btn('new','+ Автомобиль'):''))+'<div class="work"><div class="leftcol"><div class="steps" aria-label="Шаги проверки">'+steps.map((s,i)=>'<button type="button" class="step '+(step===i?'active':step>i?'done':'')+'" data-act="step" data-i="'+i+'" '+(step===i?'aria-current="step"':'')+'><b>'+(i+1)+'</b>'+s+'</button>').join('')+'</div><section class="panel">'+(notice?'<p role="alert" class="errbox">'+esc(notice)+'</p>':'')+[baseForm,techForm,docsForm,result][step]()+(step<3?'<div class="tabsFoot">'+(step?btn('prev','← Назад'):btn('home','В гараж'))+(step===2?btn('run','Рассчитать оценку →','main'):btn('next',step===0?'К осмотру →':'К документам →','main'))+'</div>':'')+'</section></div><div id="side">'+sidebar()+'</div></div>';}
+function compare(){let cars=db.cars.filter(x=>x.r&&db.sel.includes(x.c.id)),others=db.cars.filter(x=>x.r&&!db.sel.includes(x.c.id));let rows=[['Год выпуска',x=>x.c.year],['Цена объявления',x=>rub(+x.c.price)],['Пробег',x=>unit(x.c.km,'км')],['Владельцы',x=>x.c.owners||'Неизвестно'],...Object.entries(riskNames).map(([k,v])=>[v+' риск',x=>x.r.scores[k]+' / 100']),['Ориентир расходов',x=>rub(x.r.repair)],['Общий балл',x=>x.r.r+' / 100'],['Критические признаки',x=>x.r.critical.join('; ')||(x.r.legalMissing?'Не выявлены по введённым данным':'Не отмечены')],['Рекомендация',x=>x.r.title],['Полнота сведений',x=>x.r.preliminary?'Предварительно':'Все сведения введены']];return section('','Сравнение','Сохранённые оценки автомобилей.')+'<div class="panel"><div class="rowtitle"><h2>Выбранные автомобили</h2><span class="pill">'+cars.length+'</span></div>'+(cars.length?'<div class="scroll compare"><table class="table"><thead><tr><th scope="col">Показатель</th>'+cars.map(x=>'<th scope="col">'+esc(cardName(x.c))+'<br>'+btn('pick','Убрать','small',actid(x.c.id))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([t,f])=>'<tr><th scope="row">'+t+'</th>'+cars.map(x=>'<td>'+esc(f(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(cars.length===1?'<p class="note">Чтобы сравнить варианты, оцените и добавьте ещё один автомобиль.</p>':''):'<p class="note">Здесь пока нет вариантов. Оцените автомобиль и добавьте его в сравнение.</p>')+(others.length?'<h3>Доступны для сравнения</h3><div class="actions">'+others.map(x=>btn('pick','＋ '+esc(cardName(x.c)),'small',actid(x.c.id))).join('')+'</div>':'')+'<hr class="divider"><div class="actions">'+btn('new','＋ Новый автомобиль','main')+btn('home','В гараж')+'</div></div>';}
+function method(){return section('','Методика','Правила из курсовой и настройки прототипа.')+'<div class="method"><div class="helpbox"><h2>Четыре группы, одна шкала</h2><p class="money">R = 0,4T + 0,3L + 0,2E + 0,1M</p><p>T — техника, L — юридические признаки, E — экономика, M — модельные особенности. Группы ограничены диапазоном 0–100; результат округляется до ближайшего целого. Это балл риска, а не процент вероятности поломки.</p><div class="scroll"><table class="table"><tbody>'+['0–30','31–55','56–75','76–100'].map((x,i)=>'<tr><th>'+x+'</th><td>'+M.titles[i]+'</td></tr>').join('')+'</tbody></table></div><p>Залог, запрет регистрации и несоответствие VIN всегда означают отказ. Если балл низкий, но узел требует диагностики / ремонта либо отмечено серьёзное ДТП или подозрение на скрученный пробег, результат отдельно указывает на диагностику (качественное правило §2.2.6). Числовой балл при этом не меняется.</p></div><div class="helpbox"><h2>Откуда берутся числа</h2><p><strong>Из курсовой:</strong> шесть узлов с весами 30/25/20/10/10/5%, состояния 0/10/20/30; веса четырёх групп и шкала результата (§2.2.1–2.2.6). Баллы узлов нормализуются к 100 делением на 30. Меньший риск предпочтительнее.</p><p><strong>Настройки прототипа:</strong> курсовая не задаёт полный справочник цен, численные коэффициенты каждой юридической, экономической и модельной причины. Поэтому они открыты в исходном коде и описаны ниже, а не выдаются за статистику рынка.</p><details><summary>Юридические и экономические коэффициенты</summary><p>L: критический признак +100, небольшое ДТП +10, серьёзное ДТП +45, подозрение на скрученный пробег +30, за каждого владельца свыше трёх +10 (не более 30). Неизвестные сведения отмечаются отдельно, а не считаются подтверждённым отсутствием риска.</p><p>E: превышение цены ориентира на каждый 1% даёт 2 балла (макс. 40). Каждый год возраста после седьмого даёт 3 балла (макс. 25); превышение ориентира 15 тыс. км в год даёт 30 × относительное превышение (макс. 25). Расходы / цена × 250 (макс. 50); указанная низкая ликвидность +20. Возраст считается на год создания карточки. Сравнение цены необязательно: при его отсутствии вывод предварительный.</p></details><details><summary>Модельные симптомы и ремонт</summary><p>M: отмеченный симптом добавляет 12, 25 или 40 баллов по указанной учебной серьёзности. Неотмеченные симптомы не означают, что неисправность есть. В смете по узлу берётся максимум из ориентира состояния и суммы работ по выбранным симптомам. Разные узлы суммируются. Значения по состояниям (руб.):</p><div class="scroll"><table class="table"><thead><tr><th>Узел</th>'+M.states.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+M.names.map((n,i)=>'<tr><th>'+n+'</th>'+M.rates[i].map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>'+refBox()+'</div><div class="helpbox"><h2>Границы проверки</h2><p>Проверки вводятся вручную. Нет обращения к ГИБДД, нотариальному реестру, сервисам VIN, объявлениям или платным отчётам. База SQLite описана для полной версии; эта версия работает в браузере с localStorage. При приватном режиме или запрете хранилища записи могут не сохраниться. Не переносите запущенный файл в другую папку, если хотите открыть прежний гараж.</p></div></div>';}
+function catPage(){const selected=cat.find(m=>m.id===catId)||cat[0];catId=selected?.id||'';const f=selected?.faults.find(x=>x.id===editFault)||{id:'',name:'',unit:'gear',cost:'',sev:1};return section('','Справочник моделей','Учебные данные о симптомах и расходах.')+'<section class="panel"><div class="rowtitle"><h2>Марки и модели</h2>'+btn('catNew','＋ Добавить модель','small')+'</div><div class="fields"><label class="f">Выберите модель<select class="form-select" id="catSelect">'+options(cat.map(m=>[m.id,m.brand+' '+m.model+(m.generation?' · '+m.generation:'')]),catId)+'</select></label></div>'+(catForm==='model'?'<form id="newModel" class="formshade"><h3>Новая модель</h3><div class="fields"><label class="f">Марка<input class="form-control" name="brand" maxlength="60" required></label><label class="f">Модель<input class="form-control" name="model" maxlength="80" required></label><label class="f">Поколение (необязательно)<input class="form-control" name="gen" maxlength="60"></label></div><div class="tabsFoot"><button class="btn btn-primary main">Сохранить модель</button>'+btn('cancelCat','Отмена')+'</div></form>':'')+(selected?'<hr class="divider"><div class="rowtitle"><h3>'+esc(selected.brand+' '+selected.model)+': симптомы</h3>'+btn('faultNew','＋ Симптом','small')+'</div>'+(selected.faults.length?'<div class="scroll"><table class="table"><thead><tr><th>Симптом / узел</th><th>Серьёзность</th><th>Расходы</th><th>Изменения</th></tr></thead><tbody>'+selected.faults.map(x=>'<tr><td>'+esc(x.name)+'<br><small>'+esc(M.names[M.keys.indexOf(x.unit)])+'</small></td><td>'+['Низкая','Средняя','Высокая'][x.sev]+'</td><td>'+rub(x.cost)+'</td><td>'+btn('faultEdit','Изменить','small',actid(x.id))+'</td></tr>').join('')+'</tbody></table></div>':'<p class="note">Здесь ещё нет симптомов. Добавьте запись с названием, узлом и ориентировочной ценой.</p>')+(catForm==='fault'?'<form class="formshade" id="faultForm"><h3>'+(editFault?'Изменить симптом':'Новый симптом')+'</h3><div class="fields"><label class="f full">Описание<input class="form-control" name="name" required maxlength="160" value="'+esc(f.name)+'"></label><label class="f">Узел<select class="form-select" name="unit">'+options(M.keys.map((k,i)=>[k,M.names[i]]),f.unit)+'</select></label><label class="f">Серьёзность<select class="form-select" name="sev">'+options([[0,'Низкая'],[1,'Средняя'],[2,'Высокая']],f.sev)+'</select></label><label class="f">Учебные расходы, ₽<input class="form-control" name="cost" required type="number" min="0" step="1" value="'+esc(f.cost)+'"></label></div><div class="tabsFoot"><button class="btn btn-primary main">Сохранить симптом</button>'+btn('cancelCat','Отмена')+'</div></form>':''):'')+'<p class="smalltext">Справочник хранится на этом устройстве. После изменения расценок пересчитайте карточку, если нужен новый результат. Сохранённые оценки сами не меняются.</p></section>';}
+function render(){active();A.innerHTML=(!storeOK?'<div class="note bad" role="alert">Не удалось открыть хранилище. Изменения действуют до закрытия страницы.</div>':'')+(page==='home'?home():page==='compare'?compare():page==='catalog'?catPage():page==='method'?method():edit());}
+function update(p,v){if(!current)return;set(current.c,p,v);if(p==='brand'||p==='model'){let model=M.match(current.c,cat);current.c.faults=current.c.faults.filter(id=>model?.faults.some(x=>x.id===id));}
+ if(current.r){current.r=null;db.sel=db.sel.filter(i=>i!==current.c.id);}delete errs[p];persist();let side=el('side');if(side)side.innerHTML=sidebar();}
+function jumpError(e){errs=e;const p=Object.keys(e)[0];step=p.startsWith('tech.')?1:0;notice=step===1?'Перед расчётом выберите состояние каждого узла.':'Проверьте выделенные поля карточки.';render();const field=el('f-'+p);if(field)field.focus();}
+function advance(n){if(n===1&&step===0){const e=Object.fromEntries(Object.entries(M.validate(current.c)).filter(([k])=>!k.startsWith('tech.')));if(Object.keys(e).length){jumpError(e);return;}}
+ if(n===3){run();return;}step=n;errs={};notice='';render();window.scrollTo(0,0);}
+function run(){const r=M.calc(current.c,cat);if(r.errors){jumpError(r.errors);return;}current.r=r;persist();errs={};notice='';step=3;render();window.scrollTo(0,0);}
+document.addEventListener('input',e=>{let t=e.target;if(t.id==='filter'){filter=t.value;el('rows').innerHTML=houseRows();return;}
+ if(t.matches('input[data-p]')){update(t.dataset.p,t.value);if(t.dataset.p==='brand'){const models=el('models');if(models)models.innerHTML=options(cat.filter(x=>M.clean(x.brand).toLowerCase()===M.clean(t.value).toLowerCase()).map(x=>x.model),'');}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.matches('select[data-p]'))update(t.dataset.p,t.value);if(t.matches('[data-fault]')){const f=t.dataset.fault,c=current.c;update('faults',t.checked?[...new Set([...c.faults,f])]:c.faults.filter(x=>x!==f));}
+ if(t.id==='catSelect'){catId=t.value;catForm='';editFault=null;render();}});
+document.addEventListener('submit',e=>{const f=e.target;if(!['newModel','faultForm'].includes(f.id))return;e.preventDefault();const d=new FormData(f),s=k=>M.clean(d.get(k));
+ if(f.id==='newModel'){let brand=s('brand'),model=s('model');if(!brand||!model){toast('Укажите марку и модель.');return;}if(M.match({brand,model},cat)){toast('Эта модель уже есть в справочнике.');return;}let m={id:M.id(),brand,model,generation:s('gen'),faults:[]};cat.push(m);catId=m.id;}
+ else{const model=cat.find(m=>m.id===catId),cost=Number(s('cost')),name=s('name');if(!name||!Number.isSafeInteger(cost)||cost<0){toast('Проверьте название и стоимость.');return;}let obj={id:editFault||M.id(),name,unit:s('unit'),cost,sev:Number(s('sev'))},i=model.faults.findIndex(x=>x.id===obj.id);if(i<0)model.faults.push(obj);else model.faults[i]=obj;}
+ catForm='';editFault=null;const ok=save();render();toast(ok?'Справочник сохранён':'Не удалось сохранить в браузере');});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
+ if(['home','compare','method','catalog'].includes(a)){catForm='';editFault=null;nav(a);return;}
+ if(a==='new'){newEntry();return;}if(a==='demo'){newEntry(true);return;}
+ if(a==='open'){current=db.cars.find(x=>x.c.id===id);if(!current)return;step=current.r?3:0;nav('edit');return;}
+ if(a==='delete'){const entry=db.cars.find(x=>x.c.id===id);if(entry&&window.confirm('Удалить карточку «'+cardName(entry.c)+'» из этого гаража?')){db.cars=db.cars.filter(x=>x.c.id!==id);db.sel=db.sel.filter(i=>i!==id);save();render();}return;}
+ if(a==='step'){advance(+b.dataset.i);return;}if(a==='prev'){advance(step-1);return;}if(a==='next'){advance(step+1);return;}if(a==='run'){run();return;}
+ if(a==='pick'){if(db.sel.includes(id))db.sel=db.sel.filter(x=>x!==id);else db.sel.push(id);save();render();return;}
+ if(a==='toCompare'){if(!db.sel.includes(current.c.id))db.sel.push(current.c.id);save();nav('compare');return;}
+ if(a==='catNew'){catForm='model';editFault=null;render();el('newModel').elements.brand.focus();return;}
+ if(a==='cancelCat'){catForm='';editFault=null;render();return;}
+ if(a==='faultNew'||a==='faultEdit'){catForm='fault';editFault=a==='faultEdit'?id:null;render();el('faultForm').elements.name.focus();}
+});
+if(db.cars.length)render();else newEntry();
+})();
+</script>
+</body>
+</html>
