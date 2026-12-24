@@ -4,7 +4,7 @@
 
 **Илья Москвин** · самостоятельный учебный проект · бизнес-анализ и прототипирование
 
-[Открыть демо](https://plushaa.github.io/contour-auto/) · [Модель риска](#как-считается-риск) · [Требования и приёмка](docs/requirements.md)
+[Открыть демо](https://plushaa.github.io/contour-auto/) · [Модель риска](#как-считается-риск) · [Требования и приёмка](docs/requirements.md) · [BPMN и UML](docs/modeling.md)
 
 [![Проверка модели](https://github.com/Plushaa/contour-auto/actions/workflows/model-checks.yml/badge.svg)](https://github.com/Plushaa/contour-auto/actions/workflows/model-checks.yml)
 
